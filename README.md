@@ -69,7 +69,7 @@ This will run an experiment based on the template using the following configuati
 4. Batch size of 32
 5. Number of workers of 10
 6. 640 images only
-7. 60 : 20 : 20 split
+7. Split setting [70, 20, 10]. Note: the code reads the last number as 10 images, not 10%, so the actual split is about 70% training and 30% validation, with 10 test images. The accuracies below are validation accuracies.
 8. Image size of 128x128
 9. IMG-MIN/(MAX-MIN)x255 normalization
 10. No augmentations
