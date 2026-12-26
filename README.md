@@ -56,21 +56,21 @@ If num_classes is set to 4, then the data will be a random mix from all labels. 
 
 To run the default experiment, run the following command
 ```
-python train.py
+python run.py
 ```
 or 
 ```
-python train.py experiment=template
+python run.py experiment=template
 ```
 This will run an experiment based on the template using the following configuation:
-1. 20 epochs (unless early stopping is triggered)
+1. Up to 1000 epochs (early stopping after 10 epochs without a better validation accuracy)
 2. Torchxrayvision's "ALL" (pretrained Densenet121) model with no Dropout
-3. Adam optimizer with learning rate of 0.003 and AMSGrad enabled.
-4. Batch size of 32
-5. Number of workers of 10
-6. 640 images only
+3. Adam optimizer with learning rate of 0.0003 and AMSGrad disabled.
+4. Batch size of 156
+5. Number of workers of 20
+6. All images, with all four classes
 7. Split setting [70, 20, 10]. Note: the code reads the last number as 10 images, not 10%, so the actual split is about 70% training and 30% validation, with 10 test images. The accuracies below are validation accuracies.
-8. Image size of 128x128
+8. Image size of 256x256
 9. IMG-MIN/(MAX-MIN)x255 normalization
 10. No augmentations
 
