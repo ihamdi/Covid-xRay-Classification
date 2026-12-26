@@ -1,34 +1,22 @@
 from kaggle.api.kaggle_api_extended import KaggleApi
 import os
 import zipfile
-import shutil
 import tqdm
 
 api = KaggleApi()
 api.authenticate()
 
-competition = "carvana-image-masking-challenge"
+competition = "siim-covid19-detection"
 download_path = "data/"
 
-api.competition_download_file(competition,file_name="train_hq.zip",path=download_path)
-api.competition_download_file(competition,file_name="train_masks.zip",path=download_path)
+# The competition is downloaded as one large zip file
+api.competition_download_files(competition,path=download_path,quiet=False)
 
-images = zipfile.ZipFile(download_path+"train_hq.zip", 'r')
-for image in tqdm.tqdm(images.filelist,desc="Extracting images", unit=" image"):
-    images.extract(image,path=download_path)
-for i in tqdm.tqdm(os.listdir(download_path+"train_hq/"),desc="Moving images to imgs folder",unit=" image"):
-    if i not in os.listdir(download_path+"imgs/"):
-        shutil.move(download_path+"train_hq/"+i,download_path+"imgs/")
-
-masks = zipfile.ZipFile(download_path+"train_masks.zip", 'r')
-for mask in tqdm.tqdm(masks.filelist,desc="Extracting masks", unit=" mask"):
-    masks.extract(mask,path=download_path)
-for i in tqdm.tqdm(os.listdir(download_path+"train_masks/"),desc = "Moving masks to masks folder", unit=" mask"):
-    if i not in os.listdir(download_path+"masks/"):
-        shutil.move(download_path+"train_masks/"+i,download_path+"masks/")
+# Only the train folder is needed (train_study_level.csv is already in data/)
+with zipfile.ZipFile(download_path+competition+".zip", 'r') as archive:
+    images = [f for f in archive.infolist() if f.filename.startswith("train/")]
+    for image in tqdm.tqdm(images,desc="Extracting x-rays", unit=" file"):
+        archive.extract(image,path=download_path)
 
 print("Cleaning up...")
-shutil.rmtree(download_path+"train_hq")
-os.remove(download_path+"train_hq.zip")
-shutil.rmtree(download_path+"train_masks")
-os.remove(download_path+"train_masks.zip")
+os.remove(download_path+competition+".zip")
